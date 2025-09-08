@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>حظر الأرقام</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background-color: #111;
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: red;
+      margin-bottom: 30px;
+    }
+    input {
+      padding: 10px;
+      width: 250px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      text-align: center;
+    }
+    .btns {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-whatsapp {
+      background: #25D366; /* أخضر واتساب */
+    }
+    .btn-whatsapp:hover {
+      background: #1da851;
+    }
+    .btn-telegram {
+      background: #0088cc; /* أزرق تيليجرام */
+    }
+    .btn-telegram:hover {
+      background: #006f9e;
+    }
+    .message {
+      margin-top: 30px;
+      font-size: 18px;
+    }
+    .error {
+      color: #f33;
+    }
+    .success {
+      color: #fff;
+      animation: fadeInScale 0.8s ease forwards;
+    }
+    /* أنيميشن */
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    /* تنسيقات الألوان الخاصة بالرسائل */
+    .wa-number, .wa-paren {
+      color: #25D366; /* نفس درجة زرار واتساب */
+      font-weight: bold;
+    }
+    .tg-number, .tg-paren {
+      color: #0088cc; /* نفس درجة زرار تيليجرام */
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>حظر أرقام واتس وتيليجرام مشدد 💀</h1>
+  <input type="text" id="number" placeholder="اكتب الرقم هنا">
+  
+  <div class="btns">
+    <button class="btn-whatsapp" onclick="blockNumber('whatsapp')">حظر واتس ❌</button>
+    <button class="btn-telegram" onclick="blockNumber('telegram')">حظر تيليجرام ❌</button>
+  </div>
+
+  <p class="message" id="msg"></p>
+
+  <script>
+    // منع إدخال أي حاجة غير أرقام و +
+    document.getElementById("number").addEventListener("input", function(e) {
+      this.value = this.value.replace(/[^0-9+]/g, "");
+    });
+
+    function blockNumber(type) {
+      const input = document.getElementById("number").value.trim();
+      const msg = document.getElementById("msg");
+
+      // مسح أي كلاس قديم
+      msg.className = "message";
+
+      // التحقق 11 رقم
+      if (/^(010|011|012|015)\d{8}$/.test(input)) {
+        if (type === "whatsapp") {
+          msg.innerHTML = `سيتم حظر رقم الواتس <span class="wa-paren">(</span><span class="wa-number">${input}</span><span class="wa-paren">)</span> في خلال 4 ساعات إلى 24 ساعة كحد أقصى`;
+        } else {
+          msg.innerHTML = `سيتم حظر رقم التليجرام <span class="tg-paren">(</span><span class="tg-number">${input}</span><span class="tg-paren">)</span> في خلال ساعة إلى 12 ساعة كحد أقصى`;
+        }
+        msg.classList.add("success");
+        return;
+      }
+
+      // التحقق 13 رقم مع +20
+      if (/^\+20(10|11|12|15)\d{8}$/.test(input)) {
+        if (type === "whatsapp") {
+          msg.innerHTML = `سيتم حظر رقم الواتس <span class="wa-paren">(</span><span class="wa-number">${input}</span><span class="wa-paren">)</span> في خلال 4 ساعات إلى 24 ساعة كحد أقصى`;
+        } else {
+          msg.innerHTML = `سيتم حظر رقم التليجرام <span class="tg-paren">(</span><span class="tg-number">${input}</span><span class="tg-paren">)</span> في خلال ساعة إلى 12 ساعة كحد أقصى`;
+        }
+        msg.classList.add("success");
+        return;
+      }
+
+      // أي حاجة تانية غير صالحة
+      msg.textContent = "الرقم غير صالح";
+      msg.classList.add("error");
+    }
+  </script>
+</body>
+</html>
